@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 
+import 'screens/home_screen.dart';
 import 'utils/constantes.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  Intl.defaultLocale = 'pt_BR';
   await initializeDateFormatting('pt_BR');
   runApp(const ControleFinanceiroApp());
 }
@@ -17,6 +21,13 @@ class ControleFinanceiroApp extends StatelessWidget {
     return MaterialApp(
       title: Constantes.nomeApp,
       debugShowCheckedModeBanner: false,
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Constantes.corPrimaria),
@@ -29,27 +40,7 @@ class ControleFinanceiroApp extends StatelessWidget {
           border: OutlineInputBorder(),
         ),
       ),
-      home: const _TelaProvisoria(),
-    );
-  }
-}
-
-class _TelaProvisoria extends StatelessWidget {
-  const _TelaProvisoria();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text(Constantes.nomeApp)),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(Constantes.espacamentoGrande),
-          child: Text(
-            'Aqui vai ter as telas do aplicativo',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ),
+      home: const HomeScreen(),
     );
   }
 }
