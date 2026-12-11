@@ -12,6 +12,10 @@ class Constantes {
   static const String canalNotificacaoDescricao =
       'Lembretes de contas a pagar e de registro de gastos';
 
+  /// Id fixo da notificação do botão "Testar notificação agora".
+  static const int idNotificacaoTeste = 0;
+  static const String fusoHorarioPadrao = 'America/Sao_Paulo';
+
   static const String nomeApp = 'Controle Financeiro';
   static const Color corPrimaria = Color(0xFF00695C);
   static const Color corReceita = Color(0xFF2E7D32);

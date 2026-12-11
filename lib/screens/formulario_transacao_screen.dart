@@ -210,7 +210,8 @@ class _FormularioTransacaoScreenState extends State<FormularioTransacaoScreen> {
     final categorias = _categoriasDoTipo;
     final habilitado = !_salvando;
 
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 600),
         child: Form(

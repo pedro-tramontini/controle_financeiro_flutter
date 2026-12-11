@@ -13,6 +13,7 @@ import '../widgets/transacao_tile.dart';
 import 'categorias_screen.dart';
 import 'detalhes_transacao_screen.dart';
 import 'formulario_transacao_screen.dart';
+import 'lembretes_screen.dart';
 import 'lista_transacoes_screen.dart';
 
 /// Tela inicial: resumo geral, atalhos e últimas transações.
@@ -172,6 +173,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     onPressed: () => _abrir(const CategoriasScreen()),
                     icon: const Icon(Icons.label_outline),
                     label: const Text('Categorias'),
+                  ),
+                  FilledButton.tonalIcon(
+                    onPressed: () => _abrir(const LembretesScreen()),
+                    icon: const Icon(Icons.alarm),
+                    label: const Text('Lembretes'),
                   ),
                 ],
               ),

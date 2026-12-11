@@ -4,12 +4,20 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
 import 'screens/home_screen.dart';
+import 'services/notificacao_service.dart';
 import 'utils/constantes.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Intl.defaultLocale = 'pt_BR';
   await initializeDateFormatting('pt_BR');
+
+  // Falha nas notificações não pode impedir o app de abrir.
+  try {
+    await NotificacaoService().inicializar();
+  } catch (e) {
+    debugPrint('Notificações indisponíveis: $e');
+  }
   runApp(const ControleFinanceiroApp());
 }
 
