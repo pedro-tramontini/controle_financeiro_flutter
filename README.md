@@ -197,4 +197,4 @@ gastos, mesmo com o app fechado.
 
 ## 12. Vídeo de apresentação
 
-🎥 [Assista no YouTube](COLOQUE_AQUI_O_LINK_DO_VIDEO)
+🎥 [Assista no YouTube](https://youtu.be/P9YtlNwAGaY)
